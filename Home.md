@@ -7,7 +7,7 @@ La **Baliza** es un dispositivo compatible con Serverpic basado en ESP32 ya que 
 
 Las **Llaves** son botones/llaveros con módulos nRF52810 o similar que emiten señal Bluetooth BLE detectable por las Balizas
 
-##Principio de funcionamiento
+## Principio de funcionamiento
 
 El principio de funcionamiento es muy sencillo, el usuario porta una **Llave** de las mencionadas. En circunstancias normales el usuario se encuentra en el domicilio, La Baliza tiene registrado el botón como localizado. Si el usuario abandona el domicilio la Llave abandona el radio de detección de la Baliza y esta lo detecta como cambio de estado y desencadena las acciones que se fijen ante el cambio de estado de presencia a ausencia, por ejemplo la conexión de un PIR.
 
@@ -19,7 +19,7 @@ Para garantizar que el sistema detecta la existencia de al menos una Llave en la
 
 Las **Exclavas** deberán comunicar a la **Maestra** si en su radio de detección se encuentra alguna **Llave**, con esa información y con la propia del Maestro, este decidirá si hay un cambio de estado de Ausencia a Presencia o viceversa en la vivienda.
 
-##Software
+## Software
 
 Aunque el software de **Maestros** y **Exclavos** tendrán funciones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos dentro de Serverpic, los **Exclavos** tendrán el mismo nombre y entre ellos se diferenciarán terminando el nombre en **_n** siendo n el número de **Exclavo**. El **Maestro** tendrá el mismo nombre que los **Exclavos* pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parámetros particulares determinarán el nombre del **Maestro** quitando a su nombre la terminación **_n** y añadiéndole la terminación **_m**.
 
