@@ -17,7 +17,7 @@ Para garantizar que el sistema detecta la existencia de al menos una Llave en la
 
 Los Excalvos deberán comunicar al Maestro si en su radio de detección se encuentra alguna Llave, con esa información y con la propia del Maestro, este decidirá si hay un cambio de estado de Ausencia a Presencia o viceversa en la vivienda.
 
-Aunque el software de **Maestros** y **Exclavos** tendran fucniones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos, los **Exclavos** tendrán el mismo nombre y cada uno de ellos se diferenciará terminando el nombre en **_n** siendo n el número de **Exclavo**, el **Maestro** tendrá el mismo nombre que los exclavos pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parametros particulares determinarán el nombre del **Maestro** quitabndo a su nombre la terminación **_n** y añadiendole la del **Maestro** **_m**.
+Aunque el software de **Maestros** y **Exclavos** tendrán funciones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos dentro de Serverpic, los **Exclavos** tendrán el mismo nombre y entre ellos se diferenciarán terminando el nombre en **_n** siendo n el número de **Exclavo**. El **Maestro** tendrá el mismo nombre que los **Exclavos* pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parámetros particulares determinarán el nombre del **Maestro** quitando a su nombre la terminación **_n** y añadiéndole la terminación **_m**.
 
 Por ejemplo supongamos un sistema de un **Maestro** y dos **Exclavos**, los nombres podrian ser repectivamente **BLELleida_m**, **BLELleida_1** y **BLELleida_2**
 
