@@ -19,13 +19,17 @@ Para garantizar que el sistema detecta la existencia de al menos una Llave en la
 
 Las **Exclavas** deberán comunicar a la **Maestra** si en su radio de detección se encuentra alguna **Llave**, con esa información y con la propia del Maestro, este decidirá si hay un cambio de estado de Ausencia a Presencia o viceversa en la vivienda.
 
+## La LLave
+
+La **Llave** consiste en un botoón/llavero basado en el módulo nRF52810 o similar
+
 ## Software
 
 Aunque el software de **Maestros** y **Exclavos** tendrán funciones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos dentro de Serverpic, los **Exclavos** tendrán el mismo nombre y entre ellos se diferenciarán terminando el nombre en **_n** siendo n el número de **Exclavo**. El **Maestro** tendrá el mismo nombre que los **Exclavos* pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parámetros particulares determinarán el nombre del **Maestro** quitando a su nombre la terminación **_n** y añadiéndole la terminación **_m**.
 
 Por ejemplo supongamos un sistema de un **Maestro** y dos **Exclavos**, los nombres podrian ser repectivamente **BLELleida_m**, **BLELleida_1** y **BLELleida_2**
 
-El código sería el siguiente
+El código para resolver el temas de los nombres sería el siguiente
 
 ```
                 DataConfig aCfg = EpromToConfiguracion ();                                //Leemos la configuracin de la EEprom
@@ -44,14 +48,15 @@ El código sería el siguiente
                 #endif  
 ```
 
-Las ordenes a los dispositivos son las siguientes
+
+Las ordenes que soportan las  **Balizas** son las siguientes
 
 Para todos los dispositivos
 
 ```
-    GetKey.- Devuelve la presencia o no de un boton/llavero segun los siguientes estados
+    GetKey.- Devuelve la presencia o no de una Llave según los siguientes estados
              Maestro.- Key detectado en esta baliza
-                       Key no detectado en esta baliza pero si en una remota
+                       Key no detectado en esta baliza pero si en una exlcava
                        Key no detectado en el sistema
              Exclavo.- Key detectado en esta baliza
                        Key no detectado en esta baliza
