@@ -21,9 +21,28 @@ Las **Exclavas** deberán comunicar a la **Maestra** si en su radio de detecció
 
 ## La LLave
 
-La **Llave** consiste en un botoón/llavero basado en el módulo nRF52810 o similar
+La **Llave** consiste en un botoón/llavero basado en el módulo nRF52810 o similar.
+Con el programa correspondiente al fabricante de la **Llave** se grabara una UUID con una estructura determinada para que al leerla con la **Baliza** se pueda considerar una **Llave** registrada.
+La **Baliza** va scaneando a intervalos determinados los distintos accesorios Blutooth y entre ellos las **Llaves** que puedan existir en la zona de reconocimiento de la **Baliza**
+
+En la siguiente imagen pueden verse distintos modelos de **Llave**
+
+![](Imagenes/Llave.jpg)
 
 ## Software
+
+Lo primero que debemos hacer es inicializar el Bluetooth, para eso, en el **ino** incluiremos en **Setup()** las siguientes líneas
+
+```
+BLEDevice::init("");                 //Inicializamos BLE             
+pBLEScan = BLEDevice::getScan();     //Inicia scan
+pBLEScan->setAdvertisedDeviceCallbacks(new MyAdvertisedDeviceCallbac());  
+pBLEScan->setActiveScan(true);       
+pBLEScan->setInterval(100);
+pBLEScan->setWindow(99);    
+
+```
+MyAdvertisedDeviceCallbac es la función particular que crearemos en Serverpic.h para tratar una **Llave** detectada
 
 Aunque el software de **Maestros** y **Exclavos** tendrán funciones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos dentro de Serverpic, los **Exclavos** tendrán el mismo nombre y entre ellos se diferenciarán terminando el nombre en **_n** siendo n el número de **Exclavo**. El **Maestro** tendrá el mismo nombre que los **Exclavos* pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parámetros particulares determinarán el nombre del **Maestro** quitando a su nombre la terminación **_n** y añadiéndole la terminación **_m**.
 
