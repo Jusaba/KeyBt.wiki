@@ -2,4 +2,4 @@
 * [Home][home]
 * [La Llave][Llave]
 
-[home]: https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-Historia
+[home]: https://github.com/Jusaba/KeyBt/wiki
