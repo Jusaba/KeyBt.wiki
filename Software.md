@@ -1,6 +1,8 @@
 
 La estructura del software es la de cualquier dispositivo conectable a Serverpic.
 
+Se va a comentar en este apartado las funciones particulares de Bluetooth por que el resto son funciones muy evidentes que se pueden analizar facilmente en **Serverpic.h**
+
 Lo prinmero que tendrán que hacer las **Balizas** es inicializar el Bluetooth, para eso, en el **ino** incluiremos en **Setup()** las siguientes líneas.
 
 ```
@@ -60,3 +62,25 @@ En **Serverpic.h** se incluyen las siguientes funciones particulares del disposi
 	void printcScan (String cUUID);
 
 ```
+
+Ademas existe un callback a **MyAdvertisedDeviceCallbac()** que como se dijo anteriormente es la función que testea si una **Llave** está registrada
+
+```
+	class MyAdvertisedDeviceCallbacks : public BLEAdvertisedDeviceCallbacks
+	{
+    	void onResult(BLEAdvertisedDevice advertisedDevice)
+		{
+			if (advertisedDevice.haveManufacturerData() == true)			//Si hay datos de fabricante
+			{
+				TestIbeacomRegistrado ( advertisedDevice );					//Analizamos si es un boton registrado
+			}			
+        	return;
+    	}
+
+	};
+
+```	
+
+Realmente esa función llama a **TestIbeacomRegistrado()** Que es la que realmente valida una **Llave**. Lo que hace esta función es leer la trama iBeacom obtenida de la **LLave** y analizar si contiene un patrón determinado para validación. El patrón será particular para cada instalación.
+
+El programa principal, cada TestIbeacomRegistrado hace un Scan para leer todoos los dispositivos Bluetooth en su radio de acción, y testea a ver si se ha producido un cambio de estado de Presencia a Ausencia o viceversa. Los cirterios de la detección de cambio de estado están explicados en las cabeceras de las funciones **TestCambioEstadoLocal()** y **ActualizaEstadoBalizaLocal()**. Si se produce un cambio de Estado el comportamiento será distinto entre **Maestro** y **Excalvo**, el **Excalvo** se lo notificará al **Maestro** y el **Maestro**, si hay cambio de estado desencadenara las acciones asignadas a cambio de estado del sistema ( habilitar/deshabilitar un PIR, mandar un Mensaje, encender/apagar una camara......) 
