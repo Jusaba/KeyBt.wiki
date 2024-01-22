@@ -1,6 +1,7 @@
 
 La estructura del software es la de cualquier dispositivo conectable a Serverpic.
-
+![](Imagenes/Setup.png)
+![](Imagenes/Loop.png)
 Se va a comentar en este apartado las funciones particulares de Bluetooth por que el resto son funciones muy evidentes que se pueden analizar facilmente en **Serverpic.h**
 
 Lo prinmero que tendrán que hacer las **Balizas** es inicializar el Bluetooth, para eso, en el **ino** incluiremos en **Setup()** las siguientes líneas.
@@ -16,7 +17,7 @@ pBLEScan->setWindow(99);
 ```
 MyAdvertisedDeviceCallbac es la función particular que crearemos en **Serverpic.h** para tratar una **Llave** detectada
 
-Aunque el software de **Maestros** y **Exclavos** tendrán funciones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos dentro de Serverpic, los **Exclavos** tendrán el mismo nombre y entre ellos se diferenciarán terminando el nombre en **_n** siendo n el número de **Exclavo**. El **Maestro** tendrá el mismo nombre que los **Exclavos* pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parámetros particulares determinarán el nombre del **Maestro** quitando a su nombre la terminación **_n** y añadiéndole la terminación **_m**.
+Aunque el software de **Maestros** y **Exclavos** tendrán funciones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos dentro de Serverpic, los **Exclavos** tendrán el mismo nombre y entre ellos se diferenciarán terminando el nombre en **_n** siendo n el número de **Exclavo**. El **Maestro** tendrá el mismo nombre que los **Exclavos** pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parámetros particulares determinarán el nombre del **Maestro** quitando a su nombre la terminación **_n** y añadiéndole la terminación **_m**.
 
 Por ejemplo supongamos un sistema de un **Maestro** y dos **Exclavos**, los nombres podrian ser repectivamente **BLELleida_m**, **BLELleida_1** y **BLELleida_2**
 
@@ -83,4 +84,4 @@ Ademas existe un callback a **MyAdvertisedDeviceCallbac()** que como se dijo ant
 
 Realmente esa función llama a **TestIbeacomRegistrado()** Que es la que realmente valida una **Llave**. Lo que hace esta función es leer la trama iBeacom obtenida de la **LLave** y analizar si contiene un patrón determinado para validación. El patrón será particular para cada instalación.
 
-El programa principal, cada TestIbeacomRegistrado hace un Scan para leer todoos los dispositivos Bluetooth en su radio de acción, y testea a ver si se ha producido un cambio de estado de Presencia a Ausencia o viceversa. Los cirterios de la detección de cambio de estado están explicados en las cabeceras de las funciones **TestCambioEstadoLocal()** y **ActualizaEstadoBalizaLocal()**. Si se produce un cambio de Estado el comportamiento será distinto entre **Maestro** y **Excalvo**, el **Excalvo** se lo notificará al **Maestro** y el **Maestro**, si hay cambio de estado desencadenara las acciones asignadas a cambio de estado del sistema ( habilitar/deshabilitar un PIR, mandar un Mensaje, encender/apagar una camara......) 
+El programa principal, cada TestIbeacomRegistrado hace un Scan para leer todos los dispositivos Bluetooth en su radio de acción, y testea a ver si se ha producido un cambio de estado de Presencia a Ausencia o viceversa. Los cirterios de la detección de cambio de estado están explicados en las cabeceras de las funciones **TestCambioEstadoLocal()** y **ActualizaEstadoBalizaLocal()**. Si se produce un cambio de Estado el comportamiento será distinto entre **Maestro** y **Excalvo**, el **Excalvo** se lo notificará al **Maestro** y el **Maestro**, si hay cambio de estado desencadenara las acciones asignadas a cambio de estado del sistema ( habilitar/deshabilitar un PIR, mandar un Mensaje, encender/apagar una camara......) 
