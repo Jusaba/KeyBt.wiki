@@ -7,7 +7,7 @@ Empezamos con el apartado **Setup**
 
 ![](Imagenes/Setup.png)
 
-Lo prinmero que tendrán que hacer las **Balizas** es inicializar el Bluetooth, para eso,  incluiremos en **Setup()** las siguientes líneascorrespondientes al bloque **BLEDevice::init**
+Lo prinmero que tendrán que hacer las **Balizas** es inicializar el Bluetooth, para eso,  incluiremos en **Setup()** las siguientes líneas correspondientes al bloque **BLEDevice::init**
 
 ```
 BLEDevice::init("");                 //Inicializamos BLE             
@@ -98,7 +98,7 @@ Pasamos ahora al programa principal, al bloque **loop()**
 
 ![](Imagenes/Loop.png)
 
-Hay una temporización para que los **Exclavos** manifiesten la existenciade una **Llave** valida en su radio de acción. El **Remoto** en cadaescaneo informa al **Maestro** del resultado del escaneo y resetea latemporización de forma que el flag **lBotonRemoto** se pondra a **0** solo cuando en un tiempo **TiempoTestbtnOnRemoto** milisegundos ningún**Remoto** haya indicado al **Maestro** la existencia de una **LLave**valida. 
+Hay una temporización para que los **Exclavos** manifiesten la existencia de una **Llave** valida en su radio de acción. El **Remoto** en cada escaneo informa al **Maestro** del resultado del escaneo y resetea la temporización de forma que el flag **lBotonRemoto** se pondra a **0** solo cuando en un tiempo **TiempoTestbtnOnRemoto** milisegundos ningún **Remoto** haya indicado al **Maestro** la existencia de una **LLave** válida. 
  
  ```
    #ifdef KeyMaster    
@@ -109,18 +109,20 @@ Hay una temporización para que los **Exclavos** manifiesten la existenciade una
      }
    #endif
  ```
-Los **Exclavos** cuando tienen un allave validada, mandan una orden**KeyOn** al **Maestro** y con esa orden el **Maestro** pone el contador dela temporización a **0** y el flag de detección de **Llave** remota a **1**(**lBotonRemoto**)
+Los **Exclavos** cuando tienen un allave validada, mandan una orden **KeyOn** al **Maestro** y con esa orden el **Maestro** pone el contador de la temporización a **0** y el flag de detección de **Llave** remota a **1**(**lBotonRemoto**)
 
 ```
-        if (oMensaje.Mensaje == "KeyOn")								  		{	
+        if (oMensaje.Mensaje =="KeyOn")								  		{	
            nMiliSegundosTestRemoto = millis();       
            lBotonRemoto = 1;                         
-       }
+        }
  
 ```
 
-Despues de testear a los **Remortos** debemos testear la **Báliza**  local,para ello, cada **TestIbeacomRegistrado** milisegundsos se hace un Scan, la **Baliza** lee todos los dispositivos bluetooth en su radio de acción y con **MyAdvertisedDeviceCallbac** se analiza la trama **UUID** de cada uno de ellos,  primero comprueba si tienen formato **ibeacom** y si es así, se comprueba si la trama **UUID** contiene el código **cKey** que se asigno mediante la orden **SetCodeKey** como codigo de seguridad de esta instalacion. Si el resultado del escaneo es positivo, es decir, se ha detectado una *Llave** válida se pone el frlag **lBoton** a 1.
+Despues de testear a los **Remotos** debemos testear la **Báliza**  local,para ello, cada **TestIbeacomRegistrado** milisegundsos se hace un Scan, la **Baliza** lee todos los dispositivos bluetooth en su radio de acción y con **MyAdvertisedDeviceCallbac** se analiza la trama **UUID** de cada uno de ellos,  primero comprueba si tienen formato **ibeacom** y si es así, se comprueba si la trama **UUID** contiene el código **cKey** que se asigno mediante la orden **SetCodeKey** como codigo de seguridad de esta instalacion. Si el resultado del escaneo es positivo, es decir, se ha detectado una *Llave** válida se pone el frlag **lBoton** a 1.
 
 Después del escaneo se llama al la función **TestCambioEstadoLocal()** que como se puede intuir, se encarga de comprobar si ha habido un cambio de estado ( de presencia a ausencia o viceversa ). 
 
-Para una mejor compresnsión es aconsejable analizar las funciones en **Serverpic.h**
+Lo primero que hace esa función es llamar a **ActualizaEstadoBalizaLocal()** que lo que hace es actualizar el estado local de la **Báliza** poniendo a **1** o **0** el flag **lEstadoLocal** en función de si hay **Llave** válida detectada en **Local** o **Remoto** o no la hay. Para considerar que no hay **Llave** valida, tiene que haber ausencia de detección dutante **CiclosNoDetect** escaneos seguidos. Despues se devielve el control a **TestCambioEstadoLocal()** que se encarga de comparar ewl estado actual con el estado del scaneo anterior, si se produce el cambio de estado se desencadenea las acciones deseadas para ese nuevo estado (Avisto telegram, conexion/desconexión alrama,.... )
+
+Para una mejor compresnsión es mejor analizar las funciones en **Serverpic.h**
