@@ -1,8 +1,6 @@
 
 La estructura del software es la de cualquier dispositivo conectable a Serverpic.
 
-![](Imagenes/Loop.png)
-
 Se va a comentar en este apartado las funciones particulares de Bluetooth por que el resto son funciones muy evidentes que se pueden analizar facilmente en **Serverpic.h**
 
 Empezamos con el apartado **Setup**
