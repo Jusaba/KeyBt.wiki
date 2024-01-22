@@ -88,7 +88,7 @@ Como se dijo anteriormente,  existe un callback a **MyAdvertisedDeviceCallbac()*
 
 ```	
 
-Realmente esa función llama a **TestIbeacomRegistrado()** Que es la que realmente valida una **Llave**. Lo que hace esta función es leer la trama iBeacom obtenida de la **LLave** y analizar si contiene un patrón determinado para validación. El patrón será particular para cada instalación y se puede fijar mediante el comando **SetCodeKey**, por ejemplo, para fijar como patron de validación el código 1234-5678 lo haríamos con el siguiente mensaje 
+Realmente esa función llama a **TestIbeacomRegistrado()** que es la encargada de validar una **Llave**. Lo que hace esta función es leer la trama iBeacom obtenida de la **LLave** y analizar si contiene un patrón determinado para validación. El patrón será particular para cada instalación y se puede fijar mediante el comando **SetCodeKey**, por ejemplo, para fijar como patron de validación el código 1234-5678 lo haríamos con el siguiente mensaje 
 
 ```
 	mensaje-:-Keym-:-SetCodeKey-:-1234-5678
@@ -109,7 +109,7 @@ Hay una temporización para que los **Exclavos** manifiesten la existencia de un
      }
    #endif
  ```
-Los **Exclavos** cuando tienen un allave validada, mandan una orden **KeyOn** al **Maestro** y con esa orden el **Maestro** pone el contador de la temporización a **0** y el flag de detección de **Llave** remota a **1**(**lBotonRemoto**)
+Los **Exclavos** cuando tienen una llave validada, mandan una orden **KeyOn** al **Maestro** y con esa orden el **Maestro** pone el contador de la temporización a **0** y el flag de detección de **Llave** remota a **1**(**lBotonRemoto**)
 
 ```
         if (oMensaje.Mensaje =="KeyOn")								  		{	
@@ -119,10 +119,12 @@ Los **Exclavos** cuando tienen un allave validada, mandan una orden **KeyOn** al
  
 ```
 
-Despues de testear a los **Remotos** debemos testear la **Báliza**  local,para ello, cada **TestIbeacomRegistrado** milisegundsos se hace un Scan, la **Baliza** lee todos los dispositivos bluetooth en su radio de acción y con **MyAdvertisedDeviceCallbac** se analiza la trama **UUID** de cada uno de ellos,  primero comprueba si tienen formato **ibeacom** y si es así, se comprueba si la trama **UUID** contiene el código **cKey** que se asigno mediante la orden **SetCodeKey** como codigo de seguridad de esta instalacion. Si el resultado del escaneo es positivo, es decir, se ha detectado una *Llave** válida se pone el frlag **lBoton** a 1.
+Despues de testear a los **Remotos** debemos testear la **Báliza**  local,para ello, cada **TestIbeacomRegistrado** milisegundsos se hace un Scan, la **Baliza** lee todos los dispositivos bluetooth en su radio de acción y con **MyAdvertisedDeviceCallbac** se analiza la trama **UUID** de cada uno de ellos,  primero comprueba si tienen formato **ibeacom** y si es así, se comprueba si la trama **UUID** contiene el código **cKey** que se asigno mediante la orden **SetCodeKey** como codigo de seguridad de esta instalacion. Si el resultado del escaneo es positivo, es decir, se ha detectado una *Llave** válida se pone el flag **lBoton** a 1.
 
 Después del escaneo se llama al la función **TestCambioEstadoLocal()** que como se puede intuir, se encarga de comprobar si ha habido un cambio de estado ( de presencia a ausencia o viceversa ). 
 
-Lo primero que hace esa función es llamar a **ActualizaEstadoBalizaLocal()** que lo que hace es actualizar el estado local de la **Báliza** poniendo a **1** o **0** el flag **lEstadoLocal** en función de si hay **Llave** válida detectada en **Local** o **Remoto** o no la hay. Para considerar que no hay **Llave** valida, tiene que haber ausencia de detección dutante **CiclosNoDetect** escaneos seguidos. Despues se devielve el control a **TestCambioEstadoLocal()** que se encarga de comparar ewl estado actual con el estado del scaneo anterior, si se produce el cambio de estado se desencadenea las acciones deseadas para ese nuevo estado (Avisto telegram, conexion/desconexión alrama,.... )
+Lo primero que hace esa función es llamar a **ActualizaEstadoBalizaLocal()** que lo que hace es actualizar el estado local de la **Báliza** poniendo a **1** o **0** el flag **lEstadoLocal** en función de si hay **Llave** válida detectada en **Local** o **Remoto** o no la hay. Para considerar que no hay **Llave** valida, tiene que haber ausencia de detección dutante **CiclosNoDetect** escaneos seguidos. Despues se devielve el control a **TestCambioEstadoLocal()** que se encarga de comparar el estado actual con el estado del scaneo anterior, si se produce el cambio de estado se desencadenea las acciones deseadas para ese nuevo estado (Aviso telegram, conexion/desconexión alrama,.... )
 
-Para una mejor compresnsión es mejor analizar las funciones en **Serverpic.h**
+En el siguiente diagrama se refelja el funcionamiento descrito, no obstante, para una mejor compresnsión es imprescindible analizar las funciones en **Serverpic.h**
+
+![](Imagenes/Bluetooth.png)
