@@ -125,6 +125,6 @@ Después del escaneo se llama al la función **TestCambioEstadoLocal()** que com
 
 Lo primero que hace esa función es llamar a **ActualizaEstadoBalizaLocal()** que lo que hace es actualizar el estado local de la **Báliza** poniendo a **1** o **0** el flag **lEstadoLocal** en función de si hay **Llave** válida detectada en **Local** o **Remoto** o no la hay. Para considerar que no hay **Llave** valida, tiene que haber ausencia de detección dutante **CiclosNoDetect** escaneos seguidos. Despues se devielve el control a **TestCambioEstadoLocal()** que se encarga de comparar el estado actual con el estado del scaneo anterior, si se produce el cambio de estado se desencadenea las acciones deseadas para ese nuevo estado (Aviso telegram, conexion/desconexión alrama,.... )
 
-En el siguiente diagrama se refelja el funcionamiento descrito, no obstante, para una mejor compresnsión es imprescindible analizar las funciones en **Serverpic.h**
+En el siguiente diagrama se refelja el funcionamiento descrito para cada ciclo de escaneo, no obstante, para una mejor compresnsión es imprescindible analizar las funciones en **Serverpic.h**
 
 ![](Imagenes/Bluetooth.png)
