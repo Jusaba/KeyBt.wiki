@@ -2,6 +2,7 @@
 La estructura del software es la de cualquier dispositivo conectable a Serverpic.
 
 ![](Imagenes/Loop.png)
+
 Se va a comentar en este apartado las funciones particulares de Bluetooth por que el resto son funciones muy evidentes que se pueden analizar facilmente en **Serverpic.h**
 
 Empezamos con el apartado **Setup**
@@ -19,7 +20,7 @@ pBLEScan->setInterval(100);
 pBLEScan->setWindow(99);    
 
 ```
-MyAdvertisedDeviceCallbac es la función particular que crearemos en **Serverpic.h** para tratar una **Llave** detectada
+**MyAdvertisedDeviceCallbac** es la función particular que crearemos en **Serverpic.h** para tratar una **Llave** detectada
 
 Aunque el software de **Maestros** y **Exclavos** tendrán funciones comunes si que tendrán ciertas particularidades. De entrada tiene que haber unas reglas para denominar los dispositivos dentro de Serverpic, los **Exclavos** tendrán el mismo nombre y entre ellos se diferenciarán terminando el nombre en **_n** siendo n el número de **Exclavo**. El **Maestro** tendrá el mismo nombre que los **Exclavos** pero acabado en **_m**. Los **Exclavos**, cuando cargan sus parámetros particulares determinarán el nombre del **Maestro** quitando a su nombre la terminación **_n** y añadiéndole la terminación **_m**.
 
@@ -53,31 +54,34 @@ En **Serverpic.h** se incluyen las siguientes funciones particulares del disposi
 	//----------------------------
 
 	#define ENDIAN_CHANGE_U16(x) ((((x)&0xFF00) >> 8) + (((x)&0xFF) << 8))	
-	boolean TestIbeacomRegistrado (BLEAdvertisedDevice advertisedDevice);
 	void Scan (void);
+	boolean TestIbeacomRegistrado (BLEAdvertisedDevice advertisedDevice);
 	void ActualizaEstadoBalizaLocal (boolean lEstadoBotonLocal);
-
+	String InvierteUUID (String cUUID);
 
 	boolean GetEstado (void);
 	boolean GetKey();
 	boolean GetKeyRemoto();
 
+	String GetCodeKey ();
+	void SetCodeKey (String cCodeKey);	
+
 	//*Funciones para Debug
-	void printcUUID (String cUUID);
-	void printcScan (String cUUID);
+	void printcUUID (String cUUID, BLEBeacon oBeacon, BLEAdvertisedDevice advertisedDevice);
+	void printScan (void);
 
 ```
 
-Ademas existe un callback a **MyAdvertisedDeviceCallbac()** que como se dijo anteriormente es la función que testea si una **Llave** está registrada
+Como se dijo anteriormente,  existe un callback a **MyAdvertisedDeviceCallbac()** que se encarga de analizar si alguna de las **Llaves** encontradas en el escaneo está registrada
 
 ```
 	class MyAdvertisedDeviceCallbacks : public BLEAdvertisedDeviceCallbacks
 	{
     	void onResult(BLEAdvertisedDevice advertisedDevice)
 		{
-			if (advertisedDevice.haveManufacturerData() == true)			//Si hay datos de fabricante
+			if (advertisedDevice.haveManufacturerData() == true)			
 			{
-				TestIbeacomRegistrado ( advertisedDevice );					//Analizamos si es un boton registrado
+				TestIbeacomRegistrado ( advertisedDevice );					
 			}			
         	return;
     	}
@@ -86,6 +90,39 @@ Ademas existe un callback a **MyAdvertisedDeviceCallbac()** que como se dijo ant
 
 ```	
 
-Realmente esa función llama a **TestIbeacomRegistrado()** Que es la que realmente valida una **Llave**. Lo que hace esta función es leer la trama iBeacom obtenida de la **LLave** y analizar si contiene un patrón determinado para validación. El patrón será particular para cada instalación.
+Realmente esa función llama a **TestIbeacomRegistrado()** Que es la que realmente valida una **Llave**. Lo que hace esta función es leer la trama iBeacom obtenida de la **LLave** y analizar si contiene un patrón determinado para validación. El patrón será particular para cada instalación y se puede fijar mediante el comando **SetCodeKey**, por ejemplo, para fijar como patron de validación el código 1234-5678 lo haríamos con el siguiente mensaje 
 
-El programa principal, cada TestIbeacomRegistrado hace un Scan para leer todos los dispositivos Bluetooth en su radio de acción, y testea a ver si se ha producido un cambio de estado de Presencia a Ausencia o viceversa. Los cirterios de la detección de cambio de estado están explicados en las cabeceras de las funciones **TestCambioEstadoLocal()** y **ActualizaEstadoBalizaLocal()**. Si se produce un cambio de Estado el comportamiento será distinto entre **Maestro** y **Excalvo**, el **Excalvo** se lo notificará al **Maestro** y el **Maestro**, si hay cambio de estado desencadenara las acciones asignadas a cambio de estado del sistema ( habilitar/deshabilitar un PIR, mandar un Mensaje, encender/apagar una camara......) 
+```
+	mensaje-:-Keym-:-SetCodeKey-:-1234-5678
+```
+
+Pasamos ahora al programa principal, al bloque **loop()**
+
+![](Imagenes/Loop.png)
+
+Hay una temporización para que los **Exclavos** manifiesten la existenciade una **Llave** valida en su radio de acción. El **Remoto** en cadaescaneo informa al **Maestro** del resultado del escaneo y resetea latemporización de forma que el flag **lBotonRemoto** se pondra a **0** solo cuando en un tiempo **TiempoTestbtnOnRemoto** milisegundos ningún**Remoto** haya indicado al **Maestro** la existencia de una **LLave**valida. 
+ 
+ ```
+   #ifdef KeyMaster    
+   if ( millis() > nMiliSegundosTestRemoto + TiempoTestbtnOnRemoto )   
+     {
+       lBotonRemoto = 0;                                                 
+       nMiliSegundosTestRemoto = millis();                               
+     }
+   #endif
+ ```
+Los **Exclavos** cuando tienen un allave validada, mandan una orden**KeyOn** al **Maestro** y con esa orden el **Maestro** pone el contador dela temporización a **0** y el flag de detección de **Llave** remota a **1**(**lBotonRemoto**)
+
+```
+        if (oMensaje.Mensaje == "KeyOn")								  		{	
+           nMiliSegundosTestRemoto = millis();       
+           lBotonRemoto = 1;                         
+       }
+ 
+```
+
+Despues de testear a los **Remortos** debemos testear la **Báliza**  local,para ello, cada **TestIbeacomRegistrado** milisegundsos se hace un Scan, la **Baliza** lee todos los dispositivos bluetooth en su radio de acción y con **MyAdvertisedDeviceCallbac** se analiza la trama **UUID** de cada uno de ellos,  primero comprueba si tienen formato **ibeacom** y si es así, se comprueba si la trama **UUID** contiene el código **cKey** que se asigno mediante la orden **SetCodeKey** como codigo de seguridad de esta instalacion. Si el resultado del escaneo es positivo, es decir, se ha detectado una *Llave** válida se pone el frlag **lBoton** a 1.
+
+Después del escaneo se llama al la función **TestCambioEstadoLocal()** que como se puede intuir, se encarga de comprobar si ha habido un cambio de estado ( de presencia a ausencia o viceversa ). 
+
+Para una mejor compresnsión es aconsejable analizar las funciones en **Serverpic.h**
