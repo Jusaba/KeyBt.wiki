@@ -1,10 +1,14 @@
 
 La estructura del software es la de cualquier dispositivo conectable a Serverpic.
-![](Imagenes/Setup.png)
+
 ![](Imagenes/Loop.png)
 Se va a comentar en este apartado las funciones particulares de Bluetooth por que el resto son funciones muy evidentes que se pueden analizar facilmente en **Serverpic.h**
 
-Lo prinmero que tendrán que hacer las **Balizas** es inicializar el Bluetooth, para eso, en el **ino** incluiremos en **Setup()** las siguientes líneas.
+Empezamos con el apartado **Setup**
+
+![](Imagenes/Setup.png)
+
+Lo prinmero que tendrán que hacer las **Balizas** es inicializar el Bluetooth, para eso,  incluiremos en **Setup()** las siguientes líneascorrespondientes al bloque **BLEDevice::init**
 
 ```
 BLEDevice::init("");                 //Inicializamos BLE             
