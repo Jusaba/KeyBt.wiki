@@ -14,7 +14,7 @@ Esta palaca es la que comercialmente se conoce como **MINI D1 ESP32** y su pinou
 
 Esta placa aparece como **MiniD1_0** en el software
 
-Como caja, se puede utilizar la de la imagen, su fichero 3D puede descargarse [aqui]( https://github.com/Jusaba/KeyBt/wiki/3D/ESP32_D1_Mini_Slim_Box_4871082.zip) 
+Como caja, se puede utilizar la de la imagen, su fichero 3D puede descargarse [aqui]( 3D/ESP32_D1_Mini_Slim_Box_4871082.zip) 
 
 
 
