@@ -16,7 +16,7 @@ Esta placa aparece como **MiniD1_0** en el software
 
 Como caja, se puede utilizar la de la imagen, su fichero 3D puede descargarse [aqui]( https://github.com/Jusaba/KeyBt/wiki/3D/ESP32_D1_Mini_Slim_Box_4871082.zip) 
 
-<a id="raw-url" href="https://github.com/Jusaba/KeyBt/wiki/3D/ESP32_D1_Mini_Slim_Box_4871082.zip">aqui</a>
+<a id="raw-url" href="3D/ESP32_D1_Mini_Slim_Box_4871082.zip">aqui</a>
 
 
 ![](Imagenes/MINID1ESP32Box.jpg)
