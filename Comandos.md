@@ -20,6 +20,11 @@ Los comandos comunes para **Maestros** y **Exclavos** son los siguintes:
 
 ```
 GetKey.- Devuelve si existe deteccion de Key en Sistema (si es master) y/o   en modulo si es Master o Slave
+SetCodeKey.-  Fija el codigo de validacion de llave para esta instalacion 
+GetCodeKeyt.- Devuelve el codigo de validacion de esta instalacion
+EnableKeyBt.- Habilita la detección de Llave Bluetooth
+DisableKeyBt.- Habilita la detección de Llave Bluetooth
+GetKeyBt.- Devuelve con 1/0 si la detección de Llave Bluetooth esta habilitada o deshabilitada
 ```
 
 A parte de estos comandos, tanto los **Maestros** como los **Exclavos** disponen de todos los comandos de servicio de **Serverpic**

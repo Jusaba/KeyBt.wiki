@@ -38,7 +38,7 @@ lEstadisticas = aCfg.lEstadisticas;
     if ( (cDispositivo).indexOf("_") > 0  )
     { 
         int nPos_ = (cDispositivo).indexOf("_");
-        cDispositivoRemoto = ((cDispositivo).substring(0, nPos_))+"m";
+        cDispositivoMaestro = ((cDispositivo).substring(0, nPos_))+"m";
     }
 #endif  
 ```
@@ -47,26 +47,32 @@ En la carga de parametros, el **Exclavo** (KeySlave) para determinar el nombre d
 En **Serverpic.h** se incluyen las siguientes funciones particulares del dispositivo
 
 ```
-	//----------------------------
-	//Declaracion de funciones PARTICULARES
-	//----------------------------
-
+	//-----------------
+	//Keybt
+	//-----------------
 	#define ENDIAN_CHANGE_U16(x) ((((x)&0xFF00) >> 8) + (((x)&0xFF) << 8))	
 	void Scan (void);
 	boolean TestIbeacomRegistrado (BLEAdvertisedDevice advertisedDevice);
 	void ActualizaEstadoBalizaLocal (boolean lEstadoBotonLocal);
 	String InvierteUUID (String cUUID);
 
-	boolean GetEstado (void);
-	boolean GetKey();
-	boolean GetKeyRemoto();
+	boolean KeyBtGetEstado (void);
+	boolean KeyBtGetKeyLocal();
+	boolean KeyBtGetKeyRemoto();
 
 	String GetCodeKey ();
 	void SetCodeKey (String cCodeKey);	
 
+	void SetKeyBtOn (void) { lKeyBt = 1; };
+	void SetKeyBtOff (void) { lKeyBt = 0; };
+	String GetKeyBt (void) { return ( lKeyBt ? "1" : "0" ); };
+
+	
+
 	//*Funciones para Debug
 	void printcUUID (String cUUID, BLEBeacon oBeacon, BLEAdvertisedDevice advertisedDevice);
 	void printScan (void);
+
 
 ```
 
